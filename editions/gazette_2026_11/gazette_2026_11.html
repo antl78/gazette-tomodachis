@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Gazette des Tomodachis — Novembre 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --ink-light: #3d2e10;
+    --paper: #f5eedc;
+    --paper-dark: #e8dcc0;
+    --paper-darker: #d9c99a;
+    --red: #8b1a1a;
+    --gold: #9a7c2a;
+    --rule: #b8a06a;
+    --shadow: rgba(26,18,9,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a1f0e;
+    font-family: 'Crimson Text', serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, #3d2a0e 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, #1a1209 0%, transparent 50%);
+  }
+
+  .newspaper {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newspaper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    border-bottom: 3px double var(--rule);
+    padding: 1.5rem 2rem 1rem;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-dark) 100%);
+  }
+
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .paper-name {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    text-shadow: 2px 2px 4px var(--shadow);
+  }
+
+  .paper-subtitle {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .masthead-rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.6rem 0;
+    color: var(--red);
+    font-size: 1rem;
+  }
+  .masthead-rule::before, .masthead-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .masthead-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.68rem;
+    color: var(--ink-light);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.4rem;
+    margin-top: 0.3rem;
+    font-style: italic;
+  }
+
+  /* ── SECTIONS ── */
+  .section-header {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 0.5rem 1rem;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin: 0;
+    border-top: 2px solid var(--rule);
+    border-bottom: 2px solid var(--rule);
+  }
+
+  /* ── GRID ── */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap: 0;
+    padding: 0 2rem;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1px 2fr;
+    gap: 0;
+    padding: 0 2rem;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .grid-2-equal {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0;
+    padding: 0 2rem;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .col-divider {
+    background: var(--rule);
+    width: 1px;
+    margin: 1.5rem 0;
+  }
+
+  .col {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* ── ARTICLES ── */
+  .article-headline {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .article-headline.large {
+    font-size: 1.6rem;
+  }
+
+  .article-headline.small {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .article-deck {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+    border-left: 2px solid var(--red);
+    padding-left: 0.6rem;
+  }
+
+  .article-byline {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .article-body {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--ink);
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .article-body p { margin-bottom: 0.6rem; }
+  .article-body p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    float: left;
+    line-height: 0.75;
+    margin-right: 0.1em;
+    margin-top: 0.15em;
+    color: var(--red);
+  }
+
+  /* ── PULL QUOTES ── */
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--red);
+    text-align: center;
+    padding: 1rem 1.5rem;
+    border-top: 2px solid var(--rule);
+    border-bottom: 2px solid var(--rule);
+    margin: 1rem 0;
+  }
+
+  /* ── BOXED ITEMS ── */
+  .box {
+    border: 1px solid var(--rule);
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    background: var(--paper-dark);
+    position: relative;
+  }
+
+  .box::before {
+    content: '§';
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper-dark);
+    padding: 0 0.5rem;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+  }
+
+  .box-title {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .box-body {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* ── PERSONALIA ── */
+  .persona-card {
+    border-bottom: 1px dotted var(--rule);
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+  .persona-card:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .persona-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .persona-title {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .persona-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .tag {
+    background: var(--paper-darker);
+    border: 1px solid var(--rule);
+    padding: 0.15rem 0.4rem;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-light);
+  }
+
+  .persona-quotes {
+    margin-bottom: 0.5rem;
+  }
+
+  .persona-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--red);
+    margin-bottom: 0.2rem;
+    padding-left: 0.75rem;
+    border-left: 2px solid var(--rule);
+  }
+
+  .persona-body {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* ── GAZETTE ITEMS ── */
+  .gazette-items {
+    padding: 1.5rem 3rem;
+  }
+
+  .gag-item {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px dotted var(--rule);
+  }
+
+  .gag-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .gag-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .gag-body {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* ── FULL WIDTH ── */
+  .full-width {
+    padding: 1.25rem 2rem;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  /* ── FLASH / DERNIÈRE HEURE ── */
+  .flash-box {
+    margin: 0 2rem 0;
+    padding: 1.25rem 1.5rem;
+    border: 3px double var(--red);
+    background: var(--paper-dark);
+    position: relative;
+  }
+  .flash-tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--paper);
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: var(--paper-darker);
+    text-align: center;
+    padding: 0.75rem 2rem;
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ── UTILITIES ── */
+  .text-center { text-align: center; }
+  .gold { color: var(--gold); }
+  .red { color: var(--red); }
+  .italic { font-style: italic; }
+
+  .drop-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--rule);
+    margin: 0.6rem auto;
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 1rem 0;
+  }
+
+  /* ── GALERIE WIKIMASTERS ── */
+  .wm-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.25rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .wm-item img {
+    width: 100%;
+    border: 1px solid var(--rule);
+    display: block;
+    background: var(--paper-dark);
+    cursor: zoom-in;
+  }
+  .wm-caption {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.25rem;
+  }
+  .wm-legend {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    text-align: center;
+    margin-top: 0.35rem;
+    line-height: 1.35;
+  }
+  .img-missing {
+    display: none;
+    border: 1px dashed var(--rule);
+    padding: 2.5rem 0.75rem;
+    text-align: center;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--paper-dark);
+  }
+
+  /* ── LEXIQUE ── */
+  .lexique {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.6rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+  .lex-entry {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--ink);
+    border-bottom: 1px dotted var(--rule);
+    padding-bottom: 0.45rem;
+  }
+  .lex-word {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--red);
+  }
+  .lex-count {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-left: 0.3rem;
+  }
+
+  @media (max-width: 720px) {
+    .grid-3, .grid-2, .grid-2-equal { grid-template-columns: 1fr; padding: 0 1rem; }
+    .col-divider { display: none; }
+    .wm-gallery, .lexique { grid-template-columns: 1fr; }
+    .masthead-top, .masthead-info { flex-direction: column; gap: 0.2rem; }
+    .gazette-items { padding: 1.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="newspaper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-top">
+      <span>Saint-Empire des Tomodachis</span>
+      <span>Organe d'information mensuel de la communauté</span>
+      <span>N° 9 · Gratuit</span>
+    </div>
+    <div class="paper-name">La Gazette des Tomodachis</div>
+    <div class="paper-subtitle">Bulletin des Affaires Intérieures du Saint-Empire</div>
+    <div class="masthead-rule">✦ ✦ ✦</div>
+    <div class="masthead-info">
+      <span>Novembre 2026 — De la 1ère à la 30ème Journée</span>
+      <span>Rédigée par la rédaction · free007</span>
+      <span>52 090 messages recensés · 33 146 en salon général</span>
+    </div>
+  </div>
+
+  <!-- SECTION I : UNE -->
+  <div class="section-header">I. — Chronique du Saint-Empire</div>
+
+  <!-- ARTICLE PRINCIPAL : IRL ANIMEST -->
+  <div class="full-width" style="border-bottom: none;">
+    <div class="article-headline large" style="text-align:center; margin-bottom:0.25rem;">IRL Animest : Batman sur Scène, Soleil sur Nancy et Bouillon pour Tous</div>
+    <div style="text-align:center; font-family:'IM Fell English', serif; font-style:italic; font-size:0.8rem; color:var(--ink-light); margin-bottom:1rem;">Du 13 au 15 novembre, huit tomodachis ont rejoint la capitale lorraine, sous un grand soleil, pour la convention Animest. Au programme : un Batman sur la scène libre, un escape game, un lundi bonus et quelques trains en retard</div>
+    <div class="drop-rule"></div>
+  </div>
+
+  <div class="full-width" style="border-bottom: none;">
+    <div class="article-byline">Par la rédaction · Salon animest-2026 & 💬général · 4-17 Novembre 2026</div>
+    <div class="article-body">
+      <p>Tout commença le 4 novembre à 23h58 par un @everyone de Free : <em>« Voilà le planning comme d'habitude, remplissez pour qu'on voie nos dispos et nos horaires »</em>. L'hôtesse désignée, Sato (Elodie), ouvrit son appartement — Pleinair (aupremiercoup) y obtint un canapé à banquette tiroir — mais peina à suivre les inscriptions : <em>« 67 excel partagés et je sais toujours pas QUI vient squatter je crie »</em>. Pleinair rappela que d'après l'ancien tableur, Nagisa, Ignorable et Acedia devaient venir, ce que falundrim résuma d'une formule (4 alertes) : <em>« ils se sont inscrits à l'irl puis après ils ont réfléchi »</em>. Le 7 au soir, Funky (Lucas) et Fil (falundrim) réservaient finalement un hôtel près de la gare, et le 13, Poco renonçait la veille du départ, faute de train compatible avec un retour avant minuit. Sato : <em>« ça c'est du twist... »</em>.</p>
+      <p>Le vendredi soir, Fil et Funky, arrivés vers 21h20, dînèrent avec Sato au Capri, près de la place Stanislas. Le samedi matin, Free et Pleinair débarquaient du train de 9h28 parti de la gare de l'Est, Minji (shinymin) arrivait à 9h30, Lenny (ynnel13) les retrouvait dans la file d'attente, et Sato signalait aussitôt un saint Nicolas au pied des escalators. Mais l'événement du jour se jouait en coulisses : Funky, attendu dès 12h15 aux loges pour passer après le concours CFC, y resta près de quatre heures pour une minute trente de prestation, en Batman. Lenny, depuis la salle : <em>« jviens de voir batman faire un 67 sur la scene jsuis choqué »</em>. Free007, le lendemain : <em>« La prestation de Funky devant l'amphi s'est très bien passée »</em>. Funky, lui, retint surtout <em>« le moment ou la presentatrice a interrompu ma prestation pour mettre le projecteur sur Fil...... »</em>. Après la file du maid café, la troupe dîna dans un bouillon près de la gare, où Rêveur (reveur8951), épuisé, quitta la table en oubliant de régler son filet de colin à 13,50 €. Lenny avança la somme, et le fautif s'excusa à minuit : <em>« Bon on s'est arrangés avec ynnel (je lui paierai un kebab) mais vraiment désolé pour le restau j'étais mort de fatigue et j'ai complètement zappé »</em>.</p>
+    </div>
+
+    <div class="pull-quote">« venez nombreux pour m'applaudir sur la scene samedi aprem sinon jme barre de ce serveur de con »<br><span style="font-size:0.75rem; color:var(--ink-light);">— haychocobananas, 7 novembre, une semaine avant sa prestation (7 alertes)</span></div>
+
+    <div class="article-body">
+      <p>Le dimanche, Rêveur, venu de Belgique via Metz, livra son verdict sur la SNCF (<em>« les prix sont deux fois plus élevés qu'en Belgique »</em>), et Free défendit aussitôt le réseau national : <em>« Pas touche à notre réseau ferroviaire »</em>. Pleinair rappela les inscriptions à l'escape game et au tournoi mystère de la Warp Zone, le déjeuner se fit au kebab et le café à l'Ambassy, après une proposition de Sato pour une gaufrerie qui ne convainquit pas Funky. Fil et Funky reprirent le train à 18h32, Rêveur découvrit alors que son pseudo, comme celui de Fil, avait été modifié en souvenir de la veille (4 alertes) : <em>« Je viens de voir qu'on a aussi changé mon pseudo, je retire doublement mes paroles »</em>. Pleinair, qui avait proposé de payer à sa place, en eut mal aux joues de rire, et Fil le rassura : <em>« on savait très bien que ton but n'était pas de pas payer »</em>. Le soir, Fil signa l'un des deux messages les plus applaudis du salon (7 réactions) : <em>« Merci de l'irl les gens , c'était sympa d'avoir vu tout le monde »</em>. Free007, le soir : <em>« Superbe weekend, franchement la commu depuis cette année est au top niveau IRLs »</em>.</p>
+      <p>Le lundi 16, jour bonus réservé à Sato, Minji et Free, la pluie fit son apparition pour la première fois du séjour. Free se réfugia au musée des Beaux-Arts, rebroussa chemin pour rendre son badge d'hôtel et oublia son parapluie en sortant du musée. L'après-midi, Puyo Puyo départagea les derniers présents : niveau 11 pour Sato, 8 pour Minji, et Pleinair, déjà rentré, s'inclina beau joueur (<em>« Tu m'as battu grognard. Je m'incline »</em>). Les retours furent laborieux : une heure de retard pour Fil après un accident de personne, une demi-heure pour Free après un souci sur la voie du TGV, et ce mot de Sato à son arrivée (5 alertes) : <em>« après un trajet en bus, me voici enfin aux TOILETTES »</em>.</p>
+      <p>La suite se dessine déjà. Funky plaide pour une IRL à Lyon <em>« au printemps été genre un kart ou un bowling »</em>, Rêveur annonce son retour à Paris le week-end des 12 et 13 décembre, et Remilia propose d'aller voir ensemble le quatrième film Madoka, en salles les 7 et 8 décembre.</p>
+    </div>
+  </div>
+
+  <div style="padding: 0 2rem; border-bottom: 2px solid var(--rule);">
+    <div class="box">
+      <div class="box-title">Avis de la Rédaction — L'Animest en Chiffres</div>
+      <div class="box-body">Le salon animest-2026 a compté 660 messages en novembre, écrits par neuf membres. Sato en signe 173, devant Fil (108), Funky (95) et Pleinair (78). Le pic fut atteint le 12, à deux jours du départ, avec 157 messages, quand Fil fit l'appel : <em>« Savez vous où est la convention ? Avez vous acheté le billet d'entrée ? Avez vous un endroit où dormir »</em>. Ils furent huit sur place : Sato, Fil, Funky, Pleinair, Free, Rêveur, Lenny et Minji. Côté cuisine, le compte rendu de Funky fait foi : Capri le vendredi, bouillon le samedi, kebab le dimanche.</div>
+    </div>
+  </div>
+
+  <!-- ARTICLE AMONG US -->
+  <div class="full-width" style="border-bottom: none;">
+    <div class="article-headline large" style="text-align:center; margin-bottom:0.25rem;">Among Us : le Grand Retour des Soirées Jeux</div>
+    <div style="text-align:center; font-family:'IM Fell English', serif; font-style:italic; font-size:0.8rem; color:var(--ink-light); margin-bottom:1rem;">Un sondage de sufeet, quatre soirées en deux week-ends, des parties jusqu'au bout de la nuit et un rôle créé pour l'occasion : le jeu de déduction a été l'événement en ligne du mois</div>
+    <div class="drop-rule"></div>
+  </div>
+
+  <div class="full-width" style="border-bottom: none;">
+    <div class="article-byline">Par la rédaction · 📣annonces, 💬général & 🔈vocal · 7-29 Novembre 2026</div>
+    <div class="article-body">
+      <p>Le 7 novembre à 21h58, sufeet lançait un @everyone : <em>« Des gens seraient intéressés pour rejouer à des jeux multi/fun comme Among us, Crab games(le squid games), SCP labo, skribble, kculture, etc.. ? »</em>. Dix-sept pouces levés, l'annonce la plus réactionnée du mois. Le 16, nouveau sondage pour départager le vendredi et le samedi (9 voix partout), et le général s'enflamme : <em>« Among Us le retour »</em>, salue drum.fern, quand Free se réjouit du <em>« retour du emergency meeting »</em>. Le rendez-vous est fixé au vendredi 20 à 21h, et Sato confie y avoir sacrifié <em>« l'invitation couscous de maman »</em>.</p>
+      <p>Dès le lendemain, Nox relance : <em>« on refait une session ce soir 21h si vous voulez »</em>, et ynnel13 découvre qu'une mise à jour de Use Your Words ajoute 500 questions en français. Le 23, le même Nox remet ça <em>« vu le succès du dernier week-end »</em>. La partie du vendredi 27 s'étire si bien que Minji s'étonne à 2h21 : <em>« ça fait 4h20 que vous jouez à amogus ? »</em>, tandis que _umaruchan dresse le bilan de sa soirée : <em>« J'ai juré quand je suis innocent tout le monde me vote, quand je suis coupable personne me vote »</em>. Le samedi 28, Gartic Phone prend le relais après une heure du matin, et ynnel13 décroche 9 alertes pour une question restée sans réponse : <em>« il rigole ou c'est le code among us »</em>. Le 29 à 2h09, Free officialise la chose : un rôle dédié à Among Us rejoint le serveur. Le jeu avait déjà animé les soirées du serveur en 2021, et ce retour n'est pas le seul de l'époque à avoir marqué le mois (voir ci-dessous).</p>
+    </div>
+
+    <div class="pull-quote">« Les soirées comme ça où on se pose et tout le monde discute c'est les meilleures »<br><span style="font-size:0.75rem; color:var(--ink-light);">— sufeet, 29 novembre, 1h du matin (5 alertes)</span></div>
+
+    <div class="article-body">
+      <p>Le jeu a aussi produit sa sociologie. Nox résume les échanges en réunion d'urgence (<em>« les call sur among us "jsuis à droite" »</em>, puis <em>« les défenses sur among us "j'étais à gauche" »</em>), et moiouimoilarchiviste complète le tableau (3 alertes) : <em>« Les accusations sur Among Us : « C'est toi parce que je l'ai décidé. ». »</em>. Drum.fern, enfin, revendique <em>« La + grosse dinguerie »</em> du mois : un double meurtre réalisé en tandem avec Umaru.</p>
+    </div>
+  </div>
+
+  <div style="padding: 0 2rem; border-bottom: 2px solid var(--rule);">
+    <div class="box">
+      <div class="box-title">Avis de la Rédaction — Monopoly, Jeu de la Faim et Nouveau Bot</div>
+      <div class="box-body">Le Monopoly KJ, ouvert à huit joueurs depuis le 4, a connu sa première soirée officielle le 8 : deux parties, deux victoires de Kage (dead_kage), la seconde en 52 minutes, 87 tours et 304 lancers de dés. Le vainqueur revendique <em>« le couloir de la mort »</em>, son adversaire Poco abandonne, et Free promet un son par case et de nouvelles cartes. Le 21, l'administrateur relançait le Jeu de la faim, désormais animé par un bot où chacun peut inscrire ses personnages avec <em>« /hg perso ajouter »</em>. Le 27, il annonçait vouloir confier les jeux à un nouveau bot, Bot-chan se limitant à la collecte des messages ; _umaruchan en profita pour révéler que sa saison de KJ Lanta avait déjà <em>« un Monokuma bot qui gérait les épreuves »</em>.</div>
+    </div>
+  </div>
+
+  <!-- ARTICLE 2021 -->
+  <div class="full-width" style="border-bottom: none;">
+    <div class="article-headline large" style="text-align:center; margin-bottom:0.25rem;">TousAntiCovid : Kage Rouvre le Portail de 2021</div>
+    <div style="text-align:center; font-family:'IM Fell English', serif; font-style:italic; font-size:0.8rem; color:var(--ink-light); margin-bottom:1rem;">Le 10 novembre, dead_kage relançait par nostalgie l'application de l'époque sanitaire. Trois semaines plus tard, il avait le Covid, le serveur rejouait à Among Us, et Sae comme Note étaient de retour</div>
+    <div class="drop-rule"></div>
+  </div>
+
+  <div class="full-width" style="border-bottom: none;">
+    <div class="article-byline">Par la rédaction · 💬général & sorties-à-paris · 10-30 Novembre 2026</div>
+    <div class="article-body">
+      <p>Le 10 novembre à 19h20, Kage (dead_kage) faisait une confidence au général (5 alertes) : <em>« J'ai relancé TousAntiCovid et le coup de nostalgie que j'ai pris dans la gueule »</em>. Lenny lui répondit aussitôt en relançant à son tour <em>« Informations sur l'appareil »</em>. Personne ne mesura alors la portée du geste. Dans les jours qui suivirent, les revenants se succédèrent : le 15 à 1h du matin, darkjunk39 refaisait surface, accueilli par Free (<em>« Bon retour à la maison !! Ça nous fait vraiment plaisir en tout cas, à l'IRL on disait tous que tu nous manquais »</em>) ; le 19, Diyar faisait son entrée avec 122 messages dès son premier jour ; le 24, Kaijuu (xkaijuu), presque muet en octobre, interpellait narumanu et une bonne partie du serveur, pour le post le plus applaudi du mois (18 alertes).</p>
+      <p>Le 26, Sae (azhae) revenait à son tour et écrivait 258 messages dès le premier jour, 845 en cinq. Free lui présenta la Gazette et lui demanda son avis sur <em>« la victoire du steak frites au Food Wars 2026 »</em>. Le 28, Sae ressortait <em>« des vidéos que j'ai de 2021 »</em>, et Free relevait que <em>« le "feur" aussi c'est so 2021 »</em>. Le même jour à 13h25, Kage annonçait (6 alertes) : <em>« J'ai chopé le covid »</em>.</p>
+    </div>
+
+    <div class="pull-quote">« Ptn j'ai tellement hâte de among us et j'ai actuellement le covid je suis réellement revenu en 2021 »<br><span style="font-size:0.75rem; color:var(--ink-light);">— dead_kage, 28 novembre (5 alertes)</span></div>
+
+    <div class="article-body">
+      <p>Yukina_wan fit aussitôt le lien : <em>« En plus c'était pas toi qui avait relancé l'appli TousAntiCovid ? Le portail vers 2021 a été rouvert »</em>. Kage, en voie de guérison après avoir été <em>« cloué au lit »</em> quelques jours, n'en raconta pas moins sa partie de la veille : imposteur à la première manche, puis trois fois <em>« tracker »</em>, et Fil soupira : <em>« Dire qu'en 2021 ça aurait vise les 15 alertes et l'épingle »</em>.</p>
+      <p>Le portail livra son dernier revenant le 30 à 20h02 : Note (farfave_78005), qui écrivit 68 messages dans la soirée. Roadou n'en revenait pas (<em>« omg y'a note »</em>), Deoon prétendit en avoir fait un cauchemar, Lenny se souvint que c'était <em>« le premier membre de la commu avec lequel j'ai irl »</em>, et Kage proposa déjà de relancer PokéMMO. Entre-temps, thrarx, de passage à Paris, aura offert à sorties-à-paris un reportage photo laconique : <em>« Un sapin bizarre. »</em>, <em>« Un monument dans un monument. »</em>. À l'heure où nous mettons sous presse, l'application TousAntiCovid n'a pas été désinstallée.</p>
+    </div>
+  </div>
+
+  <!-- SECTION II : AUTRES SALONS -->
+  <div class="section-header">II. — Dépêches des Salons Particuliers</div>
+
+  <div class="grid-2-equal">
+
+
+    <div class="col">
+      <div class="article-headline">Arknights : Stronghold Jusqu'au Bout de la Nuit</div>
+      <div class="article-deck">Déjà à l'honneur en octobre, Stronghold Protocol a fait exploser le salon 🐇arknights dans la dernière semaine du mois : 2 382 messages du 23 au 30, sur 3 255 en novembre.</div>
+      <div class="article-byline">Par la rédaction · 🐇arknights & 💬général</div>
+      <div class="article-body">
+        <p>Le 9 novembre, ynnel13 recopiait dans le général le titre de la dernière Gazette, <em>« Arknights : Tout le Monde Stronghold »</em>, et Free s'en félicitait : <em>« le salon AK suffisamment actif pour rentrer dans la gazette »</em>. Le salon a pris la remarque au mot. À partir du 21, les invitations se multiplient : 34 liens de partie postés dans le mois, dont 11 par Minji et 5 par Kage. Le 26, journée record avec 464 messages, ynnel13 dévoile son <em>« emploi du temps »</em> : <em>« 18h-18h30: préparer les cours du lendemain / 18h30-1h: stronghold »</em>.</p>
+        <p>Les soirées Among Us n'ont rien arrangé. Minji constate <em>« on vit vraiment d'amogus et de stronghold frais »</em>, Fil avoue vivre depuis une semaine entre les deux, et sufeet, le 28, joue sur les deux fronts : <em>« je def depuis amongus. »</em>. Le 29, Deoon (deoon) se déclare premier fan du mode en anglais dans le texte, et le 30, lupin_red pose la question du jour : <em>« ça stronghold ce soir? »</em>.</p>
+      </div>
+    </div>
+
+    <div class="col-divider"></div>
+
+    <div class="col">
+      <div class="article-headline">Hérodote, Madoka et GTA VI</div>
+      <div class="article-deck">Une lecture des Histoires en direct, un projet de sortie au cinéma et un débat sur le jeu le plus attendu de l'année : novembre a eu sa page culture.</div>
+      <div class="article-byline">Par la rédaction · 📣annonces, 💬général & 🎮jeux-vidéo</div>
+      <div class="article-body">
+        <p>Le 11 novembre à 23h41, Poco jouait les crieurs publics en 📣annonces : <em>« Oyez Oyez ! »</em>, Remilia lirait Hérodote le samedi à 21h. Le 14, pendant que l'Animest battait son plein, Remilia tenait parole : <em>« Je vais commencer L'Histoire (ou les histoires) d'Hérodote à 21h. »</em>. Le 20, le même Remilia proposait une IRL parisienne pour le quatrième film Madoka ; à Montpellier, wheelfyze découvrait le 30 qu'il n'y aurait qu'une séance, dont les meilleures places étaient déjà parties.</p>
+        <p>GTA VI, enfin, a occupé 198 messages et 32 membres, surtout le 18. Haychocobananas s'interroge sur la nomination d'un jeu pas encore sorti, despey y voit déjà des nuits de virée sur fond de hip-hop sudiste, et Remilia refuse de s'emballer : <em>« Ocarina of time (de base) a fait plus pour les jeux vidéos que ne le fera jamais gta 6. »</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-width">
+
+      <div class="article-headline">Les Suggestions du Début de Mois</div>
+      <div class="article-deck">Le salon ✍suggestion n'a compté que 41 messages, mais il a placé deux posts dans le palmarès de l'alerte.</div>
+      <div class="article-byline">Par la rédaction · ✍suggestion · 1-4 Novembre 2026</div>
+      <div class="article-body">
+        <p>Le 1er novembre au soir, lupin_red propose une <em>« expérience sociale »</em> : inviter une certaine tonoshin et la nommer modératrice pendant une semaine. Petitvelo n'a besoin que d'une question pour récolter 14 alertes : <em>« tonoshin c'est pas l'ancien pseudo de minji ? »</em>. 3113 et despey répondent en GIF de stupeur.</p>
+        <p>Le 4, Deoon réclame <em>« un rôle anecdote malaise »</em> (10 alertes), pour ne plus avoir à mentionner <em>« toute l'équipe malaise (200 personnes) »</em> à chaque récit. Sufeet répond en mentionnant justement le rôle concerné (8 alertes), et roadou suggère plutôt un salon dédié. Deoon tranche : <em>« Les pings malaises sont sacrés tout comme le gang pingé »</em>.</p>
+      </div>
+    
+  </div>
+
+  <!-- DERNIÈRE HEURE -->
+  <div style="padding: 1.5rem 2rem 0.25rem;">
+    <div class="flash-box">
+      <span class="flash-tag">Dernière Heure — 30 Novembre</span>
+      <div class="article-headline" style="margin-bottom:0.4rem;">Le Saint-Empire Fête ses 8 Ans, les Prix 2026 Sont Ouverts</div>
+      <div class="article-body">
+        <p>Le 30 novembre à 16h30, huit ans jour pour jour après la fondation, Free lançait un @everyone : <em>« Le serveur fête ses 8 ans ! Le 30/11/2018 à 16h30, le Saint-Empire a été fondé (sous un nom provisoire). »</em> Conçu à l'origine pour un petit groupe dissident du clan Aniki, le serveur accueille aujourd'hui toute la communauté. Dans la foulée s'ouvrait le vote des Prix 2026, bulletins à déposer en fichier jusqu'au 24 décembre à 23h59. Azhae fut la première à voter (<em>« a voté :) »</em>, 9 alertes) avec une liste vide, avant de se raviser. Nox rappela l'essentiel (<em>« Donc votez sur 2026 »</em>), Sato observa que <em>« le serveur fête ses 8 ans et il est plus mature que nous »</em>, et lupin_red ironisa : <em>« tous les ans on me dit que c'est l'année prochaine les 10 ans de la commu »</em>. Cette fois, c'est bien l'année prochaine. L'administrateur promet <em>« quelque chose d'encore plus grand »</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION III : PETITE GAZETTE -->
+  <div class="section-header">III. — Petite Gazette & Faits Divers</div>
+
+  <div class="gazette-items">
+
+    <div class="gag-item">
+      <div class="gag-title">Bowling à Lyon : Teefus Plus Fort que Nox</div>
+      <div class="gag-body">Le 6 novembre, Nox annonçait (6 alertes) : <em>« Les gars ce week end je rencontre teefus »</em>. Le lendemain soir, le compte rendu tombait (10 alertes) : <em>« Je me suis fait lavé au bowling par teef comme ça vous savez pk ce soir je suis sur les nerfs »</em>. Selon lui, l'IRL <em>« a la base c'était juste tacos »</em>. Free007 en a profité pour réclamer <em>« la grande IRL Lyon »</em>.</div>
+    </div>
+
+    <div class="gag-item">
+      <div class="gag-title">Première Randonnée</div>
+      <div class="gag-body">Le 4 novembre, sufeet rapporte en 💪fitness-santé sa toute première randonnée (11 alertes) : <em>« j'ai souffert tout le long mais j'oublierai jamais le paysage magnifique 🥺 »</em>. Le mois précédent, il cherchait encore un programme sportif sans exercices intenses.</div>
+    </div>
+
+    <div class="gag-item">
+      <div class="gag-title">Madame la Grenouille</div>
+      <div class="gag-body">Le 19 novembre, Sato annonçait en 📣annonces un stream de <em>What If Your Girl Was a Frog 2</em> pour 21h (4 alertes). Le lendemain, elle précisait que sa cheffe l'appelle parfois <em>« madame la grenouille »</em>, et pour l'Animest, elle avait sorti son pull grenouille.</div>
+    </div>
+
+    <div class="gag-item">
+      <div class="gag-title">La Gazette Se Fait Attendre</div>
+      <div class="gag-body">Du 1er au 8 novembre, Sato a relancé l'administrateur à plusieurs reprises, d'un <em>« REDIGE LA GAZETTE »</em> à un <em>« samedi 22h06 et toujours pas de gazette »</em>. Le 5, lupin_red mettait sa menace à exécution (3 alertes) : <em>« je quitte la commu jusqu'à ce que la gazette des tomos soit sortie »</em>. Le n°8 parut le 9 à 12h35, au sommaire : l'IRL Paris, le Food Wars, la modération et le Monopoly KJ.</div>
+    </div>
+
+    <div class="gag-item">
+      <div class="gag-title">La Gazette, Neuvième du Nom</div>
+      <div class="gag-body">Le présent numéro remercie ses lecteurs, salue les huit voyageurs de Nancy et rappelle aux retardataires que les bulletins des Prix 2026 sont attendus avant le 24 décembre.</div>
+    </div>
+
+  </div>
+
+  <!-- SECTION IV : PERSONNALITÉS -->
+  <div class="section-header">IV. — Portrait des Figures du Saint-Empire</div>
+
+  <div class="full-width">
+    <div class="article-headline large" style="text-align:center; margin-bottom:0.25rem;">Galerie des Personnages Notables</div>
+    <div style="text-align:center; font-family:'IM Fell English', serif; font-style:italic; font-size:0.8rem; color:var(--ink-light); margin-bottom:1.5rem;">Portraits établis d'après les archives du mois de novembre, par la rédaction.</div>
+  </div>
+
+  <div class="grid-3">
+    <div class="col">
+
+      <div class="persona-card">
+        <div class="persona-name">Elomeurt</div>
+        <div class="persona-title">Sato, l'Hôtesse de Nancy · 3 875 msgs · #1 du mois 🥇</div>
+        <div class="persona-tags">
+          <span class="tag">#1 du général (2 800)</span>
+          <span class="tag">#1 de l'alerte (1 143)</span>
+          <span class="tag">#1 de jeux-vidéo (781)</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« je reconnais un sondage de road quand j'en vois un »</div>
+          <div class="persona-quote">« 67 excel partagés et je sais toujours pas QUI vient squatter je crie »</div>
+        </div>
+        <div class="persona-body">Troisième mois consécutif en tête des deux classements. Hôtesse de l'Animest, elle a logé Pleinair, guidé la troupe dans Nancy et atteint le niveau 11 à Puyo Puyo. Elle a aussi beaucoup relancé Free pour la Gazette.</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="persona-name">Mycenasilvae</div>
+        <div class="persona-title">Mashi, l'Inamovible Dauphin · 2 421 msgs · #2 du mois 🥈</div>
+        <div class="persona-tags">
+          <span class="tag">#2 du général (2 054)</span>
+          <span class="tag">#1 des jeux-de-combat (66)</span>
+          <span class="tag">#1 de cuisine (30)</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« c'est pcq on m'a interdit la violence pour me défendre alors je suis devenu vengeur »</div>
+          <div class="persona-quote">« LE POULET A 9H28 🤣🤣😂 on se fait plaisir!!! 🤣🤣😂 »</div>
+        </div>
+        <div class="persona-body">Deuxième marche pour le deuxième mois d'affilée. Mashi a organisé une petite IRL à Montpellier le 5, est allé à un concert de jazz avec Funky et reste le premier contributeur des jeux de combat, où il a partagé une vidéo de Kayane.</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="persona-name">Remimi8760</div>
+        <div class="persona-title">Remilia, la Voix d'Hérodote · 2 283 msgs · #3 du mois 🥉</div>
+        <div class="persona-tags">
+          <span class="tag">#3 du général (1 864)</span>
+          <span class="tag">#1 de politique-débat (199)</span>
+          <span class="tag">221 msgs le 16</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« Ocarina of time (de base) a fait plus pour les jeux vidéos que ne le fera jamais gta 6. »</div>
+          <div class="persona-quote">« Il y a des gens qui aimeraient une irl à Paris pour voir le film Madoka? »</div>
+        </div>
+        <div class="persona-body">Remilia monte sur le podium avec une lecture publique d'Hérodote, de longues explications sur Robespierre et un projet de sortie au cinéma, tout en restant la plume la plus active du salon politique, où les débats sont désormais regroupés.</div>
+      </div>
+
+    </div>
+
+    <div class="col-divider"></div>
+
+    <div class="col">
+
+      <div class="persona-card">
+        <div class="persona-name">Falundrim</div>
+        <div class="persona-title">Fil, le Voyageur · 2 026 msgs · #4 du mois</div>
+        <div class="persona-tags">
+          <span class="tag">#2 de l'alerte (748)</span>
+          <span class="tag">508 msgs en arknights</span>
+          <span class="tag">108 msgs en animest-2026</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« Je suis l'un des premiers à avoir confirmé ma venue »</div>
+          <div class="persona-quote">« Merci de l'irl les gens , c'était sympa d'avoir vu tout le monde »</div>
+        </div>
+        <div class="persona-body">Troisième de l'alerte en octobre, deuxième ce mois-ci. Fil a pris le train pour l'Animest, est passé sous le projecteur pendant la prestation de Funky et a enchaîné Stronghold et Among Us en fin de mois.</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="persona-name">Ynnel13</div>
+        <div class="persona-title">Lenny, le Messin · 1 582 msgs · #11 du mois</div>
+        <div class="persona-tags">
+          <span class="tag">#3 de l'alerte (643)</span>
+          <span class="tag">399 msgs en arknights</span>
+          <span class="tag">hôte de Rêveur</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« il rigole ou c'est le code among us »</div>
+          <div class="persona-quote">« 18h30-1h: stronghold »</div>
+        </div>
+        <div class="persona-body">Il a hébergé Rêveur à Metz et a avancé les 13,50 € du filet de colin oublié par son invité, contre la promesse d'un kebab. Entre la préparation de ses cours et Stronghold, Lenny gagne deux places au classement de l'alerte et monte sur le podium.</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="persona-name">Haychocobananas</div>
+        <div class="persona-title">Funky, le Batman de l'Animest · 1 329 msgs · #20 du mois</div>
+        <div class="persona-tags">
+          <span class="tag">#7 de l'alerte (522)</span>
+          <span class="tag">#2 de musique-ost (151)</span>
+          <span class="tag">1 min 30 sur scène</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« chui premier degré trop content de faire le clown la après demain j'espère ça va vous plaire »</div>
+          <div class="persona-quote">« le moment ou la presentatrice a interrompu ma prestation pour mettre le projecteur sur Fil...... »</div>
+        </div>
+        <div class="persona-body">Inscrit au stand Cospop, il a passé l'après-midi aux loges, où il a aussi aidé le staff à ranger, avant de monter sur la scène libre en Batman. Il a ensuite fait le compte rendu culinaire du week-end.</div>
+      </div>
+
+    </div>
+
+    <div class="col-divider"></div>
+
+    <div class="col">
+
+      <div class="persona-card">
+        <div class="persona-name">Shinymin</div>
+        <div class="persona-title">Minji, l'Ouvreuse de Salons · 1 432 msgs · #14 du mois</div>
+        <div class="persona-tags">
+          <span class="tag">11 parties Stronghold ouvertes</span>
+          <span class="tag">#2 du vocal (112)</span>
+          <span class="tag">niveau 8 à Puyo Puyo</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« on vit vraiment d'amogus et de stronghold frais »</div>
+          <div class="persona-quote">« ça fait 4h20 que vous jouez à amogus ? »</div>
+        </div>
+        <div class="persona-body">Arrivée à 9h30 à Nancy, elle a enchaîné convention, maid café et Puyo Puyo chez Sato. De retour sur le serveur, elle a posté presque un tiers des invitations Stronghold du mois.</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="persona-name">Noxiousdtr</div>
+        <div class="persona-title">Le Maître de Jeu · 1 043 msgs · #24 du mois</div>
+        <div class="persona-tags">
+          <span class="tag">3 soirées annoncées</span>
+          <span class="tag">#14 du général (958)</span>
+          <span class="tag">battu au bowling</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« vu le succès du dernier week-end on se refait ça ce vendredi 21h si vous voulez »</div>
+          <div class="persona-quote">« les défenses sur among us "j'étais à gauche" »</div>
+        </div>
+        <div class="persona-body">Champion du Pari Mutuel en octobre, Nox est devenu le principal organisateur des soirées Among Us en novembre. Il a aussi rencontré Teefus à Lyon et perdu contre lui au bowling.</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="persona-name">Azhae</div>
+        <div class="persona-title">Sae, la Revenante · 845 msgs · #28 du mois</div>
+        <div class="persona-tags">
+          <span class="tag">de retour le 26</span>
+          <span class="tag">258 msgs le premier jour</span>
+          <span class="tag">première votante des Prix</span>
+        </div>
+        <div class="persona-quotes">
+          <div class="persona-quote">« on ne dit pas alice aux pays des merveilles mais natsume chez tati »</div>
+          <div class="persona-quote">« Quoi si on faisait un jeu de voiture en Corse et on appelait ça Assetto Corsica »</div>
+        </div>
+        <div class="persona-body">Revenue le 26, elle a écrit 845 messages en cinq jours, dont 809 dans le général. Le 30, elle a été la première à voter pour les Prix 2026, d'abord avec une liste vide, puis avec une version parodique avec des prix (dans le sens argent).</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PAGE ALERTE -->
+  <div class="section-header">V. — L'Alerte en Novembre : Sato, Troisième Couronne</div>
+
+  <div style="padding: 2rem 2rem 0; border-bottom: 2px solid var(--rule);">
+
+    <div style="text-align:center; margin-bottom: 1.25rem;">
+      <div class="article-headline large" style="font-size:2rem;">Alertes &amp; Atomes — Le Palmarès de Novembre</div>
+      <div style="font-family:'IM Fell English SC', serif; font-size:0.65rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin: 0.3rem 0;">Anthropologie culturelle · tout le mois</div>
+      <div class="article-deck" style="max-width:620px; margin:0.5rem auto 0; border-left:none; text-align:center; padding-left:0;">Sato garde la tête pour le troisième mois consécutif. Falundrim monte à la deuxième place et ynnel13 monte sur le podium, tandis que despey, deuxième en octobre, recule au cinquième rang.</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1px 1fr; gap:0; margin-bottom:1.25rem;">
+      <div style="padding: 0 1.25rem 0 0;">
+        <div class="article-body">
+          <p>Sato conserve la tête avec 1 143 alertes, 395 de plus que Fil (falundrim). Son total baisse par rapport à octobre (1 654), mais son avance reste large.</p>
+          <p>Lenny (ynnel13) complète le podium avec 643 alertes, devant nagisaharu (619), despey (539) et sufeet (526). Le post le plus applaudi du mois revient à un revenant : Kaijuu, avec 18 alertes, pour son premier message du mois.</p>
+        </div>
+      </div>
+      <div style="background:var(--rule); width:1px; margin: 0;"></div>
+      <div style="padding: 0 0 0 1.25rem;">
+        <div class="article-headline small" style="margin-bottom:0.4rem;">Palmarès de l'Alerte — Novembre 2026</div>
+        <div style="font-family:'IM Fell English SC', serif; font-size:0.65rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:0.6rem;">Statistiques officielles · compilation mensuelle</div>
+        <div class="article-body">
+          <p>Les archives de novembre livrent leur verdict. Le podium des réactions alerte et atome (et dérivés), à l'emote dominante, est le suivant :</p>
+          <p><strong class="red">#1 — Elomeurt</strong> : 1 143 alertes. Trois mois, trois couronnes.</p>
+          <p><strong class="red">#2 — Falundrim</strong> : 748 alertes. Une place de mieux qu'en octobre.</p>
+          <p><strong class="red">#3 — Ynnel13</strong> : 643 alertes. Deux places de mieux qu'en octobre.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; font-family:'IM Fell English', serif; color:var(--rule); font-size:0.85rem; margin-bottom:1rem;">— ✦ Top 3 des Posts · Palmarès à l'Emote Dominante ✦ —</div>
+
+    <div style="display:flex; flex-direction:column; gap:1.75rem; padding-bottom:1.75rem;">
+
+      <div>
+        <div style="font-family:'IM Fell English SC', serif; font-size:0.68rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; text-align:center; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); padding-bottom:0.3rem;">🥇 Post #1 — Xkaijuu, 18 alertes · 24/11, 💬général</div>
+        <img src="top1.jpg" alt="Post #1" onclick="openLightbox(this.src)" style="width:100%; margin: 0 auto; border:1px solid var(--rule); display:block; background:var(--paper-dark); cursor:zoom-in;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-missing"><span style="font-size:1.5rem; opacity:0.3;">☐</span><span>top1.jpg manquant</span></div>
+      </div>
+
+      <div>
+        <div style="font-family:'IM Fell English SC', serif; font-size:0.68rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; text-align:center; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); padding-bottom:0.3rem;">🥈 Post #2 (ex æquo) — Elomeurt, 14 alertes · 02/11, 🎉communauté</div>
+        <img src="top2.jpg" alt="Post #2" onclick="openLightbox(this.src)" style="width:60%; margin: 0 auto; border:1px solid var(--rule); display:block; background:var(--paper-dark); cursor:zoom-in;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-missing"><span style="font-size:1.5rem; opacity:0.3;">☐</span><span>top2.jpg manquant</span></div>
+      </div>
+
+      <div>
+        <div style="font-family:'IM Fell English SC', serif; font-size:0.68rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; text-align:center; margin-bottom:0.5rem; border-bottom:1px solid var(--rule); padding-bottom:0.3rem;">🥈 Post #2 (ex æquo) — Petitvelo, 14 alertes · 01/11, ✍suggestion</div>
+        <img src="top2b.jpg" alt="Post #2 bis" onclick="openLightbox(this.src)" style="width:60%; margin: 0 auto; border:1px solid var(--rule); display:block; background:var(--paper-dark); cursor:zoom-in;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-missing"><span style="font-size:1.5rem; opacity:0.3;">☐</span><span>top2b.jpg manquant</span></div>
+      </div>
+
+    </div>
+  </div>
+  <!-- FIN PAGE ALERTE -->
+
+  <!-- SECTION VI : LEXIQUE -->
+  <div class="section-header">VI. — Lexique du Mois</div>
+
+  <div class="full-width">
+    <div style="text-align:center;">
+      <div class="article-headline" style="margin-bottom:0.2rem;">Petit Dictionnaire du Saint-Empire — Novembre 2026</div>
+      <div style="font-family:'IM Fell English', serif; font-style:italic; font-size:0.78rem; color:var(--ink-light);">Les mots qui ont fait le mois, hors vocabulaire courant · nombre de messages les employant</div>
+    </div>
+    <div class="lexique">
+      <div class="lex-entry"><span class="lex-word">Among Us</span><span class="lex-count">84 msgs · 19 membres</span><br>n. m. Jeu de déduction spatial. Revenu le 20 novembre, doté d'un rôle le 29. Se dit aussi « amogus ».</div>
+      <div class="lex-entry"><span class="lex-word">Imposteur</span><span class="lex-count">20 msgs · 10 membres</span><br>n. m. Celui qu'on vote, souvent à tort. « C'est toi parce que je l'ai décidé. »</div>
+      <div class="lex-entry"><span class="lex-word">Stronghold</span><span class="lex-count">111 msgs · 10 membres</span><br>n. m. et v. Mode stratégie d'Arknights. Se pratique de 18h30 à 1h, emploi du temps de Lenny faisant foi.</div>
+      <div class="lex-entry"><span class="lex-word">Nancy</span><span class="lex-count">82 msgs · 15 membres</span><br>n. pr. Ville de l'Animest. Ensoleillée le samedi, pluvieuse le lundi.</div>
+      <div class="lex-entry"><span class="lex-word">Batman</span><span class="lex-count">19 msgs · 12 membres</span><br>n. pr. Justicier masqué. Incarné par Funky pendant une minute trente sur la scène libre de l'Animest.</div>
+      <div class="lex-entry"><span class="lex-word">Puyo Puyo</span><span class="lex-count">22 msgs · 7 membres</span><br>n. m. Jeu de casse-tête. Sato y a atteint le niveau 11, Minji le niveau 8.</div>
+      <div class="lex-entry"><span class="lex-word">Tasty crousty</span><span class="lex-count">16 msgs · 8 membres</span><br>n. m. Sandwich-tacos de fast-food. Dîner de Sato la veille de l'Animest.</div>
+      <div class="lex-entry"><span class="lex-word">Grenouille</span><span class="lex-count">23 msgs · 11 membres</span><br>n. f. Animal emblème de Sato, présent sur son pull, dans ses streams et dans les mots de sa cheffe.</div>
+      <div class="lex-entry"><span class="lex-word">GTA</span><span class="lex-count">198 msgs · 32 membres</span><br>n. m. Série de jeux de Rockstar. Le sixième épisode a été le sujet de jeux-vidéo du mois.</div>
+      <div class="lex-entry"><span class="lex-word">2021</span><span class="lex-count">20 msgs · 11 membres</span><br>n. f. Année du « feur » et des premières soirées Among Us. Revenue en novembre par le portail TousAntiCovid.</div>
+      <div class="lex-entry"><span class="lex-word">Bienvenue</span><span class="lex-count">32 msgs · 15 membres</span><br>interj. Formule d'accueil, employée pour Diyar le 19, Sae le 26, et Note le 30.</div>
+      <div class="lex-entry"><span class="lex-word">Prix</span><span class="lex-count">101 msgs · 34 membres</span><br>n. m. pl. Récompenses annuelles du serveur. Vote ouvert le 30 novembre, clôture le 24 décembre.</div>
+    </div>
+  </div>
+
+  <!-- BOX FINAL -->
+  <div class="full-width">
+    <div class="box" style="max-width:640px; margin:0 auto;">
+      <div class="box-title">Avis de la Rédaction</div>
+      <div class="box-body" style="text-align:center; font-style:italic;">
+        En novembre, le Saint-Empire est parti en Lorraine. À l'Animest, Batman est monté sur scène, Sato a accueilli ses invités et Puyo Puyo a eu ses records. Sur le serveur, Among Us et Stronghold ont occupé les nuits, plusieurs membres sont revenus et le serveur a fêté ses huit ans en ouvrant le vote des Prix 2026.
+        <br><br>
+        Les bulletins sont attendus avant le 24 décembre. L'année des dix ans commence dans un mois.
+        <br><br>
+        <span class="gold">— La Gazette des Tomodachis</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    La Gazette des Tomodachis · Novembre 2026 · Tous droits réservés au Saint-Empire · Reproduction autorisée avec mention de la source · Imprimée sur papier virtuel recyclé
+  </div>
+
+</div>
+
+<!-- LIGHTBOX IMAGES -->
+<div id="lightbox" onclick="closeLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; cursor:zoom-out; align-items:center; justify-content:center; padding:1.5rem;">
+  <img id="lightbox-img" src="" style="max-width:100%; max-height:100vh; object-fit:contain; box-shadow:0 0 60px rgba(0,0,0,0.8);">
+</div>
+
+<script>
+  function openLightbox(src) {
+    var lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = src;
+    lb.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeLightbox();
+    }
+  });
+</script>
+
+</body>
+</html>
